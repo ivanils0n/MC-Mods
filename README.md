@@ -16,6 +16,7 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 | Lenhador | `lumberjack-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | ChunkMap | `chunkmap-1.1.0/` | 26.2 (Fabric, só cliente, requer Fabric API) |
 | Fornalha Industrial | `fornalha-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Interface Animada | `interfaceanimada-1.0.0/` | 26.2 (Fabric, só cliente, requer Fabric API) |
 
 ## Releases
 
@@ -206,3 +207,26 @@ Quebrar um tronco de árvore derruba a árvore inteira. Vai na pasta `mods/` do 
 - **Agachado** (Shift) ou **sem machado**: quebra só um, como no jogo normal. No criativo não derruba em cadeia. Máquinas de outros mods (jogadores falsos, como o Autômato) cortam um por vez.
 - **Configuração**: `config/lumberjack.json` (exigir machado, agachar desativa, proteger o machado, exigir folhas, juntar drops, limite e raio).
 - Os troncos colocados ficam em `<mundo>/lumberjack.dat`, fora do save do Minecraft: removendo o mod, nada muda no mundo. Troncos colocados antes de instalar o mod não estão anotados (as folhas naturais protegem esses casos).
+
+## Interface Animada
+
+Só no cliente (pasta `mods/` do jogo, junto com o Fabric API); funciona em qualquer servidor. Tudo é visual: o jogador de verdade não se move.
+
+- **Abrir um bloco** em primeira pessoa: se você está longe, o personagem caminha até perto dele; depois faz a pose do bloco enquanto a câmera se afasta e gira em volta dele. A tela vira um painel 3D no mundo, levemente curvo e virado para o personagem, que chega voando do lado; o mouse acompanha o painel (cliques e dicas batem). A barra de itens e o fundo escurecido somem durante a cena. No fim do giro a câmera fecha um pouco o zoom e fica "respirando" de leve.
+- **Cada bloco tem a sua cena** (pose, ângulo da câmera, partículas e reação):
+  - **Bancada** (e tear, cortador de pedra, cartografia, crafter): inclinado com as mãos nas beiradas da mesa, câmera do outro lado da mesa. Ao pegar o item craftado, soca a bancada com o braço direito (com som).
+  - **Fornalha** (alto-forno, defumador): agacha de frente para o fogo com as mãos esticadas, câmera baixa e de lado; chamas e fumaça saem da fornalha acesa. Quando um item termina de fundir (ou você pega o resultado), sopra as mãos.
+  - **Baú** (barril, shulker, funil, ejetor): ajoelha com o joelho direito no chão, mãos na beirada, olhando para dentro; câmera de lado. Ao pegar um item, a mão direita entra no baú e leva o item ao bolso; ao guardar, faz o contrário.
+  - **Bigorna** (mesa de ferraria, rebolo): segura um martelo 3D; a cada item criado, ergue e martela a bigorna, com faíscas e tremor de câmera.
+  - **Encantamento** (suporte de poções, atril, sinalizador): braços abertos ondulando, com runas saindo das mãos para a mesa, câmera de baixo. Ao encantar, abre bem os braços, com runas e luz.
+  - **Inventário** (E): fica em terceira pessoa de frente para a câmera, com as mãos na cintura e só um pouco virado para a tela, e a cabeça segue o mouse.
+- **Corpo**: braços e pernas com cotovelo e joelho, tronco que inclina e gira, respiração e troca de peso; tudo segue molas suaves. Funciona também em terceira pessoa e no inventário do criativo. Com o livro de receitas aberto, o painel encolhe e o personagem vai mais para o canto. As armaduras dobram junto (com cor, acabamentos e brilho). Em todas as telas de bloco ele olha para o bloco. Se algum bloco atrapalhar a vista, a câmera vai para cima do ombro (direito, depois esquerdo), para o lado oposto ou para cima.
+- **Pôr e tirar itens**: em todos os blocos com itens (menos a bancada), a mão direita vai até o bloco e leva o item ao bolso, ou o contrário ao guardar.
+- **Altura do bloco**: agachar, ajoelhar e debruçar só quando o bloco está baixo. Na altura do peito ele fica em pé com as mãos no bloco; acima da cabeça, só fica em pé olhando para ele.
+- **Fechar**: a câmera volta para a primeira pessoa e o personagem volta para o lugar.
+- **Câmera** (Opções da Interface Animada > Câmera...): automática (ângulo de cada bloco, desviando de paredes; se tudo estiver apertado, procura em volta o lugar com mais espaço ou vai para cima), ângulo de cada bloco, ombro direito, ombro esquerdo ou desligada (a câmera não se mexe; a tela continua no painel). Também distância, altura, tremor, respiração e zoom.
+- **Inventário**: ao abrir, ele vira para a câmera dando passinhos; em primeira pessoa e em terceira de costas a câmera vai para trás dele e ele dá a volta inteira até ficar de frente (a cabeça vira primeiro, o tronco puxa e os pés acompanham), e só então põe as mãos na cintura. Com o mouse fora do painel, o boneco da tela continua seguindo o ponteiro e o item que você está carregando aparece junto do ponteiro.
+- **Opções**: no menu de opções do jogo, botão **Interface Animada...** logo acima de Músicas e sons. **Espaço** pula a animação de abrir (não conta enquanto digita na bigorna; muda em Controles, categoria Interface Animada).
+- **Opções** (`config/interfaceanimada.json`): velocidade (0,5x a 2x), tela à direita ou à esquerda, painel curvo (desligado: reto, de frente para a câmera), caminhar até o bloco, partículas, câmera e cada cena ligada ou não.
+- Criativo, telas de entidades (cavalo, aldeão) e terceira pessoa ficam como no vanilla. A câmera não atravessa paredes.
+- Prints de cada cena: `./gradlew :interfaceanimada-1.0.0:runClientGameTest` (ficam em `interfaceanimada-1.0.0/build/run/clientGameTest/screenshots`).

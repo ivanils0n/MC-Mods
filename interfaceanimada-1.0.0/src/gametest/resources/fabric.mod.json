@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "interfaceanimada-gametest",
+	"version": "1.0.0",
+	"name": "Interface Animada: prints das cenas",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["io.github.ivanils0n.interfaceanimada.ClientShots"]
+	},
+	"depends": {"interfaceanimada": "*"}
+}

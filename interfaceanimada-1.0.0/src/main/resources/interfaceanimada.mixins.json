@@ -1,0 +1,25 @@
+{
+	"required": true,
+	"package": "io.github.ivanils0n.interfaceanimada.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AvatarRendererMixin",
+		"CameraMixin",
+		"ContainerScreenMixin",
+		"GameModeMixin",
+		"GameRendererMixin",
+		"GuiRendererMixin",
+		"HudMixin",
+		"CubosAccessor",
+		"InventoryScreenMixin",
+		"LevelExtractorMixin",
+		"LivroAccessor",
+		"MouseHandlerMixin",
+		"OptionsScreenMixin",
+		"HumanoidModelMixin",
+		"ScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
