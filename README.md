@@ -4,19 +4,19 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 
 | Mod | Pasta | Minecraft |
 |-----|-------|-----------|
-| Mob Health Bar | `mobhealthbar-1.2.1/` | 26.2 e 26.3+ (Fabric, só cliente) |
-| Altar de Teleporte | `tpaltar-1.0.0/` | 26.2 e 26.3+ (Fabric, servidor ou singleplayer, requer Fabric API) |
-| Baú Central | `smartchest-1.1.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| Golem de Cobre Inteligente | `coppergolem-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| Autômato | `automato-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| Saco do Ender | `sacoender-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| Coletor | `coletor-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| Túmulo | `tumulo-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| Mochilas | `mochilas-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API; Polymer e SGUI já vêm dentro) |
-| Lenhador | `lumberjack-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| ChunkMap | `chunkmap-1.1.0/` | 26.2 (Fabric, só cliente, requer Fabric API) |
-| Fornalha Industrial | `fornalha-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| Interface Animada | `interfaceanimada-1.0.0/` | 26.2 (Fabric, só cliente, requer Fabric API) |
+| Mob Health Bar | `mobhealthbar-1.2.1/` | 26.2, 26.3 e 26.4 (Fabric, só cliente) |
+| Altar de Teleporte | `tpaltar-1.0.0/` | 26.2, 26.3 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Baú Central | `smartchest-1.1.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Golem de Cobre Inteligente | `coppergolem-1.0.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Autômato | `automato-1.0.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Saco do Ender | `sacoender-1.0.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Coletor | `coletor-1.0.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Túmulo | `tumulo-1.0.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Mochilas | `mochilas-1.0.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API; Polymer e SGUI já vêm dentro) |
+| Lenhador | `lumberjack-1.0.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| ChunkMap | `chunkmap-1.1.0/` | 26.2 e 26.4 (Fabric, só cliente, requer Fabric API) |
+| Fornalha Industrial | `fornalha-1.0.0/` | 26.2 e 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Interface Animada | `interfaceanimada-1.0.0/` | 26.2 e 26.4 (Fabric, só cliente, requer Fabric API) |
 
 ## Releases
 

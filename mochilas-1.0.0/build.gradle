@@ -12,6 +12,9 @@ repositories {
 
 // Versão do Fabric API escolhida pela versão do Minecraft (ex.: fabric_api_26_2 no gradle.properties).
 def fabricApiVersion = project.property("fabric_api_" + minecraft_version.replace('.', '_'))
+// Polymer e SGUI também por versão do Minecraft (ex.: polymer_version_26_4); sem a linha, usa polymer_version/sgui_version.
+def polymer_version = project.findProperty("polymer_version_" + minecraft_version.replace('.', '_')) ?: project.property('polymer_version')
+def sgui_version = project.findProperty("sgui_version_" + minecraft_version.replace('.', '_')) ?: project.property('sgui_version')
 
 dependencies {
 	minecraft "com.mojang:minecraft:${minecraft_version}"

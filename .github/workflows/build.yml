@@ -29,7 +29,7 @@ jobs:
               elif [ "$f" != README.md ]; then all=1; fi
             done <<< "$files"
           fi
-          declare -A dep=( [26.3]='>=26.3 <27' [26.2]='~26.2' [26.1.2]='>=26.1 <26.2' )
+          declare -A dep=( [26.4]='>=26.4 <27' [26.3]='~26.3' [26.2]='~26.2' [26.1.2]='>=26.1 <26.2' )
           list=""
           for d in */; do
             d=${d%/}; [ -f "$d/build.gradle" ] || continue
