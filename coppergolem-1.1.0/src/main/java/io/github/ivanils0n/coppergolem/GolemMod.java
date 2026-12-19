@@ -293,7 +293,7 @@ public final class GolemMod implements ModInitializer {
 		}
 		if (role == Role.NONE) {
 			links.markDirty();
-			sl.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1f, 0.6f);
+			sl.playSound(null, pos, SoundEvents.COPPER_CHEST_CLOSE, SoundSource.PLAYERS, 1f, 0.6f);
 			return had ? plain("Baú desligado.", ChatFormatting.YELLOW) : plain("Esse baú não estava ligado.", ChatFormatting.GRAY);
 		}
 		boolean origin = role == Role.SOURCE;
@@ -320,7 +320,7 @@ public final class GolemMod implements ModInitializer {
 
 	private static void burst(ServerLevel sl, ServerPlayer sp, BlockPos pos, ParticleOptions type) {
 		for (BlockPos p : Boxes.group(sl, pos)) particles(sl, sp, p, type, 12);
-		sl.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1f, 1.4f);
+		sl.playSound(null, pos, SoundEvents.COPPER_CHEST_CLOSE, SoundSource.PLAYERS, 1f, 1.4f);
 	}
 
 	// ---------- itens ----------

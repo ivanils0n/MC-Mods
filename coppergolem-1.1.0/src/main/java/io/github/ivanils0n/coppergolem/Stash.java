@@ -71,7 +71,7 @@ final class Stash {
 		g.discard(); // o vínculo some com ele (ENTITY_UNLOAD) e volta quando for solto
 		if (GolemMod.links != null) GolemMod.links.remove(g.getUUID());
 		ItemStack copy = s.copy(); // add() esvazia a pilha que entrou no inventário
-		if (!sp.getInventory().add(s)) sp.drop(s, false);
+		if (!sp.getInventory().add(s)) sp.spawnAtLocation(sl, s); // inventário cheio: cai no chão
 		return copy;
 	}
 
@@ -101,7 +101,7 @@ final class Stash {
 				GolemMod.say(sp, GolemMod.plain("Os baús deste golem ficaram em outra dimensão: ele está sem vínculos aqui.", ChatFormatting.YELLOW));
 			}
 		}
-		sl.playSound(null, at, SoundEvents.COPPER_PLACE, SoundSource.PLAYERS, 1f, 1f);
+		sl.playSound(null, at, SoundEvents.COPPER_CHEST_CLOSE, SoundSource.PLAYERS, 1f, 1f);
 		s.consume(1, sp);
 		return g;
 	}
