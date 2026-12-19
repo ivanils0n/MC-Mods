@@ -8,6 +8,7 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 | Altar de Teleporte | `tpaltar-1.0.0/` | 26.2 e 26.3+ (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Baú Central | `smartchest-1.1.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Golem de Cobre Inteligente | `coppergolem-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Autômato | `automato-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Autômato | `automato-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Saco do Ender | `sacoender-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Coletor | `coletor-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
@@ -147,6 +148,8 @@ Um bloco que usa as ferramentas guardadas nele como um jogador parado na frente 
 - **Quebrar**: as ferramentas guardadas caem no chão e, com picareta, o Autômato volta como item.
 - **Visual (Pedra e Carvalho)**: bloco de tijolos de pedra com relevo e boca em arco; ligado, a brasa no fundo tremula. A ferramenta em uso aparece de verdade saindo do arco (com o material e o brilho de encantamento dela) e dá uma batida a cada golpe ou enquanto cava. A tela ganha fundo próprio e as placas de alcance numeradas. Vem dentro do .jar (singleplayer) e, no servidor dedicado, o próprio mod envia o resource pack ao jogador. Quem recusar vê um ejetor comum, a tela de baú comum e flechas no lugar das placas (o número é a quantidade). As texturas são geradas por `arte/final.py`.
 - Por baixo é um ejetor de verdade: os dados ficam em `<mundo>/automato.json`, fora do save do Minecraft, e o visual nunca é salvo no mapa. Sem o mod, sobra um ejetor comum com as ferramentas dentro.
+
+Versões: `automato-1.1.0/` é a do Minecraft 26.4 (release `automato-1.1.0`); `automato-1.0.0/` é a do 26.2 (release `automato-1.0.0`). As duas usam o mesmo arquivo `automato.json`; na 26.4 não há o som de batida enquanto ele cava.
 
 ## Mochilas
 
