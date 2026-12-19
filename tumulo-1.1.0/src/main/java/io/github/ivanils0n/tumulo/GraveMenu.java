@@ -19,17 +19,14 @@ final class GraveMenu extends AbstractContainerMenu {
 		super(MenuType.GENERIC_9x6, id);
 		this.grave = grave;
 		for (int i = 0; i < Grave.SIZE; i++) {
-			addSlot(new Slot(grave.items, i, 8 + i % 9 * 18, 18 + i / 9 * 18) {
+			addSlot(new Slot(grave.items, i, 8 + i % 9 * 18, 18 + i / 9 * 18, Slot.Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return false; // só tirar
 				}
 			});
 		}
-		for (int row = 0; row < 3; row++) {
-			for (int col = 0; col < 9; col++) addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 140 + row * 18));
-		}
-		for (int col = 0; col < 9; col++) addSlot(new Slot(inv, col, 8 + col * 18, 198));
+		addStandardInventorySlots(inv, 8, 140);
 	}
 
 	/** Shift+clique: do túmulo para o inventário. Do inventário não entra nada. */
