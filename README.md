@@ -10,6 +10,7 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 | Golem de Cobre Inteligente | `coppergolem-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Autômato | `automato-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Saco do Ender | `sacoender-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Coletor | `coletor-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Coletor | `coletor-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Túmulo | `tumulo-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Túmulo | `tumulo-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
@@ -78,6 +79,8 @@ Vai na pasta `mods/` do servidor, junto com o Fabric API; os jogadores entram se
 - **Quebrar**: volta o Coletor e tudo o que estava guardado.
 - **Visual (Ferro e Enxada)**: pedra com faixas de ferro e uma enxada, grade de ferro sobre a terra no topo; a tela ganha fundo de pedra e ferro com a fileira de controle sobre terra e botões próprios. Vem dentro do .jar (singleplayer) e, no servidor dedicado, o próprio mod envia o resource pack. Quem recusar vê um barril e a tela de baú comum (vidros, o escolhido brilhando, e itens do jogo como botões). As texturas são geradas por `arte/gerar.py` e `arte/tela.py`.
 - Os dados ficam em `<mundo>/coletor.json`, fora do save do Minecraft. Sem o mod, sobra um barril comum com a colheita dentro.
+
+Versões: `coletor-1.1.0/` é a do Minecraft 26.4 (release `coletor-1.1.0`); `coletor-1.0.0/` é a do 26.2 (release `coletor-1.0.0`). As duas têm as mesmas funções e usam o mesmo arquivo `coletor.json`.
 
 ## Fornalha Industrial
 
