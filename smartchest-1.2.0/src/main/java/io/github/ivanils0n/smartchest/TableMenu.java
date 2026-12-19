@@ -171,7 +171,7 @@ final class TableMenu extends CraftingMenu {
 		inv.add(mine);
 		st.grow(mine.getCount()); // não coube no inventário: vai para os baús
 		Storage.insert(linked.targets(st), st);
-		if (!st.isEmpty()) inv.placeItemBackInInventory(st); // nem nos baús: inventário ou chão, nunca some
+		if (!st.isEmpty() && !inv.add(st)) inv.player.spawnAtLocation((ServerLevel) inv.player.level(), st); // nem nos baús: inventário ou chão, nunca some
 	}
 
 	@Override

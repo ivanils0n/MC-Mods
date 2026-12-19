@@ -462,7 +462,7 @@ final class StorageMenu extends ChestMenu {
 		if (noChests(sp, linked)) return;
 		List<ItemStack> rest = new ArrayList<>();
 		boolean each = Storage.organize(linked, rest);
-		for (ItemStack st : rest) sp.getInventory().placeItemBackInInventory(st); // nunca deve acontecer: nada some
+		for (ItemStack st : rest) if (!sp.getInventory().add(st)) sp.spawnAtLocation(sp.level(), st); // nunca deve acontecer: nada some
 		refresh();
 		SmartChest.say(sp, each ? "Baús organizados: cada categoria em baús próprios."
 			: "Baús organizados por categoria, em sequência (não há baús para uma categoria em cada).", ChatFormatting.GREEN);

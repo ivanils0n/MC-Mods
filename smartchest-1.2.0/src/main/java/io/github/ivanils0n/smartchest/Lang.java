@@ -19,7 +19,6 @@ import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
@@ -161,10 +160,7 @@ final class Lang {
 			if (fmt == null) fmt = t.getFallback() != null ? t.getFallback() : t.getKey();
 			sb.append(format(fmt, t.getArgs(), tr, depth));
 		} else {
-			c.getContents().visit(s -> {
-				sb.append(s);
-				return Optional.empty();
-			});
+			sb.append(c.plainCopy().getString()); // só o conteúdo deste componente (os filhos vêm abaixo)
 		}
 		for (Component s : c.getSiblings()) append(s, tr, sb, depth + 1);
 	}
