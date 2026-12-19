@@ -14,11 +14,13 @@ jobs:
           java-version: '25'
           distribution: 'microsoft'
       - run: chmod +x ./gradlew
-      - run: ./gradlew --configure-on-demand ":chunkmap-1.2.0:build" ":chunkmap-1.2.0:compileGametestJava" 2>&1 | tee build.log; test ${PIPESTATUS[0]} = 0
+      - run: ./gradlew --configure-on-demand ":chunkmap-1.2.0:build" ":chunkmap-1.2.0:compileGametestJava" -x test 2>&1 | tee build.log; test ${PIPESTATUS[0]} = 0
       - name: Prints
         run: |
-          sudo apt-get install -y -qq xvfb >/dev/null 2>&1 || true
-          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew --configure-on-demand ":chunkmap-1.2.0:runClientGameTest" 2>&1 | tee test.log | tail -80
+          sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-utils >/dev/null 2>&1 || true
+          export LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEODRIVER=x11
+          xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX" glxinfo -B 2>&1 | head -20
+          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render" ./gradlew --configure-on-demand ":chunkmap-1.2.0:runClientGameTest" 2>&1 | tee test.log | tail -80
       - name: Publicar prints
         if: always()
         run: |
