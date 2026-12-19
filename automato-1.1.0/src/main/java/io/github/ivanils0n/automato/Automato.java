@@ -231,7 +231,7 @@ public final class Automato implements ModInitializer {
 		Machine m = new Machine(dim(sl), pos);
 		store.add(m);
 		spawnVisual(sl, m, facing, false);
-		sl.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, 1.6f);
+		sl.levelEvent(null, 1000, pos, 0); // clique de ejetor (o som da bigorna mudou de nome na 26.4)
 		return m;
 	}
 
