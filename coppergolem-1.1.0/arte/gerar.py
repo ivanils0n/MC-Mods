@@ -116,8 +116,8 @@ def model(tilt=True):
     # fica na mão do mesmo jeito: cabo na mão, cabeça à frente, rosto para o jogador.
     disp = {
         "gui": {"rotation": [10, -20, 0], "translation": [0, 0, 0], "scale": [0.6, 0.6, 0.6]},
-        "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
-        "fixed": {"rotation": [0, 180, 0], "scale": [0.5, 0.5, 0.5]},
+        "ground": {"translation": [0, 2, 0], "scale": [0.42, 0.42, 0.42]},
+        "fixed": {"rotation": [0, 180, 0], "scale": [0.42, 0.42, 0.42]},
         "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]},
         "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]},
         "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
@@ -136,9 +136,9 @@ def model(tilt=True):
 
         disp = {
             # reto, pomo junto da mão. Maior que o "certo" no jogo puro porque o resource pack Actions & Stuff (modpack
-            # Actions & Better) encolhe os itens em 1ª pessoa; 0.35 ficava pequeno lá.
-            "firstperson_righthand": {"rotation": [0, -90, 175], "translation": [0, 1.5, 0], "scale": [0.5, 0.5, 0.5]},
-            "firstperson_lefthand": {"rotation": [0, 90, -175], "translation": [0, 1.5, 0], "scale": [0.5, 0.5, 0.5]},
+            # Actions & Better) encolhe os itens em 1ª pessoa. Na 26.4 o item sai ~15% maior que na 26.2: 0.42 aqui = 0.5 lá.
+            "firstperson_righthand": {"rotation": [0, -90, 175], "translation": [0, 1.5, 0], "scale": [0.42, 0.42, 0.42]},
+            "firstperson_lefthand": {"rotation": [0, 90, -175], "translation": [0, 1.5, 0], "scale": [0.42, 0.42, 0.42]},
         }
     return {"gui_light": "front", "textures": {"particle": "coppergolem:item/wand", "cu": "coppergolem:item/wand",
             "face": "coppergolem:item/wand_face", "ox": "coppergolem:item/wand_ox", "wood": "coppergolem:item/wand_wood", "light": "coppergolem:item/wand_light"}, "elements": els, "display": disp}
