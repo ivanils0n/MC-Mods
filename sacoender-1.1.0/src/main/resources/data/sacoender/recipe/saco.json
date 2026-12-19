@@ -1,0 +1,43 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": [
+		"OOO",
+		"OBO",
+		"OOO"
+	],
+	"key": {
+		"O": "minecraft:obsidian",
+		"B": {
+			"fabric:type": "fabric:components",
+			"base": "#minecraft:bundles",
+			"components": {
+				"minecraft:bundle_contents": []
+			}
+		}
+	},
+	"result": {
+		"id": "minecraft:bundle",
+		"count": 1,
+		"components": {
+			"!minecraft:bundle_contents": {},
+			"minecraft:item_name": {
+				"text": "Saco do Ender",
+				"color": "light_purple"
+			},
+			"minecraft:lore": [
+				{
+					"text": "Espaço compartilhado com o baú do Ender",
+					"color": "gray",
+					"italic": false
+				}
+			],
+			"minecraft:custom_model_data": {
+				"strings": ["sacoender"]
+			},
+			"minecraft:custom_data": {
+				"sacoender": true
+			}
+		}
+	}
+}

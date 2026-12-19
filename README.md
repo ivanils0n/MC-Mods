@@ -10,6 +10,7 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 | Golem de Cobre Inteligente | `coppergolem-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Autômato | `automato-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Autômato | `automato-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Saco do Ender | `sacoender-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Saco do Ender | `sacoender-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Coletor | `coletor-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Coletor | `coletor-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
@@ -176,6 +177,8 @@ Um saquinho que abre os **9 últimos espaços do seu baú do fim** de qualquer l
 - **Usar**: segure o saco e clique com o botão direito (mão principal ou secundária). Abre (com som de trouxa) uma tela de baú de 1 fileira com os **9 últimos espaços** (a última fileira) do baú do fim de **quem está usando** (cada jogador vê o próprio baú). Shift+clique, arrastar e teclas numéricas funcionam como num baú. As outras duas fileiras só aparecem no baú do fim de verdade. Pela tela do saco não dá para guardar o próprio saco nesses espaços.
 - **Seguro sem o mod**: o mod não guarda nada. A tela mexe direto no baú do fim do jogador, que o próprio jogo salva junto com o jogador, então o que você põe no saco já está no baú do fim. O saco é uma trouxa do jogo marcada e sem espaço próprio (não dá para pôr itens nela nem esvaziá-la como trouxa): se o mod for removido, ele vira uma trouxa chamada "Saco do Ender" que não guarda nada, e nada se perde nem quebra o mundo; ao instalar o mod de novo, volta a funcionar. Tingido, continua sendo o saco.
 - **Visual (Trouxa Redonda)**: bolsinha redonda em tons escuros de preto-arroxeado, boca franzida com babado e laço lilás. Vem dentro do .jar (singleplayer) e, no servidor dedicado, o próprio mod envia o resource pack ao jogador. No baú do Ender, os 9 últimos espaços (os do saco, na última fileira) aparecem em cinza-lavanda com cantos lilás. Isso é desenhado por cima, só nesses 9 espaços e só na tela do baú do Ender: a textura do baú não é trocada, então o resto da tela (e os outros baús) segue o resource pack que você usar. Quem recusar vê uma trouxa comum e a tela normal do baú do Ender. As texturas e o modelo são gerados por `arte/gerar.py`.
+
+Versões: `sacoender-1.1.0/` é a do Minecraft 26.4 (release `sacoender-1.1.0`); `sacoender-1.0.0/` é a do 26.2 (release `sacoender-1.0.0`). Funcionam igual, e o saco feito numa continua valendo na outra.
 
 ## Túmulo
 

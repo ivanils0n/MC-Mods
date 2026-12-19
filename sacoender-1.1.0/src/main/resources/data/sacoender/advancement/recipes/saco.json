@@ -1,0 +1,21 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_obsidian": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [{"items": "minecraft:obsidian"}]
+			}
+		},
+		"has_bundle": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [{"items": "#minecraft:bundles"}]
+			}
+		}
+	},
+	"requirements": [["has_obsidian", "has_bundle"]],
+	"rewards": {
+		"recipes": ["sacoender:saco"]
+	}
+}
