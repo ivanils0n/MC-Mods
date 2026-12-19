@@ -28,7 +28,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -219,10 +218,7 @@ final class Worker {
 			sl.destroyBlockProgress(crackId(m), target, stage);
 		}
 		if (sl.getGameTime() % 6 == 0 && m.poke == 0) m.poke = 4; // cavando: batidas seguidas
-		if (sl.getGameTime() % 4 == 0) {
-			SoundType st = s.getSoundType();
-			sl.playSound(null, target, st.getHitSound(), SoundSource.BLOCKS, (st.getVolume() + 1) / 8, st.getPitch() * 0.5f);
-		}
+		// shortcut: sem som de batida enquanto cava (a 26.4 tirou BlockState.getSoundType); a rachadura e o som de quebra continuam.
 	}
 
 	/**
