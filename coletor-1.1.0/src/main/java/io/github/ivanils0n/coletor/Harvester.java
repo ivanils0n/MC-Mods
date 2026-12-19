@@ -125,7 +125,7 @@ final class Harvester {
 	 */
 	private static Result collect(ServerLevel sl, BlockPos p, BlockState st, BlockState replant, Item seed, Container box) {
 		List<ItemStack> drops = new ArrayList<>();
-		for (ItemStack s : Block.getDrops(st, sl, p, null)) if (!s.isEmpty()) drops.add(s.copy());
+		for (ItemStack s : Block.getDrops(st, sl, p, null, null, ItemStack.EMPTY)) if (!s.isEmpty()) drops.add(s.copy());
 		boolean seedFromDrops = false;
 		if (seed != null) {
 			for (ItemStack s : drops) {
@@ -151,7 +151,7 @@ final class Harvester {
 		for (BlockPos p = base.above(); sl.getBlockState(p).is(b) && above.size() < 32; p = p.above()) above.add(p);
 		if (above.isEmpty()) return Result.NONE;
 		List<ItemStack> drops = new ArrayList<>();
-		for (BlockPos p : above) for (ItemStack s : Block.getDrops(sl.getBlockState(p), sl, p, null)) if (!s.isEmpty()) drops.add(s.copy());
+		for (BlockPos p : above) for (ItemStack s : Block.getDrops(sl.getBlockState(p), sl, p, null, null, ItemStack.EMPTY)) if (!s.isEmpty()) drops.add(s.copy());
 		if (!fits(box, drops)) return Result.NO_ROOM;
 		insertAll(box, drops);
 		for (int i = above.size() - 1; i >= 0; i--) {
