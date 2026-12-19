@@ -14,7 +14,8 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 | Túmulo | `tumulo-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Mochilas | `mochilas-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API; Polymer e SGUI já vêm dentro) |
 | Lenhador | `lumberjack-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
-| ChunkMap | `chunkmap-1.1.0/` | 26.2 (Fabric, só cliente, requer Fabric API) |
+| ChunkMap | `chunkmap-1.2.0/` | 26.4 (Fabric, só cliente, requer Fabric API) |
+| ChunkMap (versão antiga) | `chunkmap-1.1.0/` | 26.2 (Fabric, só cliente, requer Fabric API) |
 | Fornalha Industrial | `fornalha-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Interface Animada | `interfaceanimada-1.0.0/` | 26.2 (Fabric, só cliente, requer Fabric API) |
 
@@ -182,6 +183,8 @@ Quando um jogador morre, os itens não caem no chão: o corpo dele fica deitado 
 ## ChunkMap
 
 Minimapa e mapa em tela cheia com waypoints e jogadores, como o Xaero, e, a partir da seed, os biomas e as estruturas do mundo, como o Chunkbase. Só no cliente: vai na pasta `mods/` do jogo junto com o Fabric API e funciona em qualquer servidor (o servidor não precisa ter nada).
+
+Versões: `chunkmap-1.2.0/` é a do Minecraft 26.4 (release `chunkmap-1.2.0`); `chunkmap-1.1.0/` é a do 26.2 (release `chunkmap-1.1.0`). As duas têm as mesmas funções.
 
 - **Minimapa** (canto superior esquerdo; some com o **F3**): moldura azul com o "N" do norte, você no meio (seta que gira para onde você olha), outros jogadores (cabeça da skin), mobs perto da sua altura (setinhas em pixel art apontando para onde olham: vermelho hostil, amarelo neutro, verde passivo; hostis e passivos podem ser escondidos no ⚙), itens no chão (o ícone do próprio item), waypoints (fora da área ficam na borda, apontando a direção) e os ícones das estruturas. Embaixo: coordenadas, bioma e dia/horário. Teclas `=` e `-` mudam o zoom. Segurando **TAB** (a lista de jogadores do jogo), o minimapa (e o mapa em tela cheia) fica detalhado, se "Mobs hostis" ou "Mobs passivos" estiver ligado; os itens no chão ficam maiores e cada mob perto da sua altura aparece com a cabeça do próprio modelo do jogo (borda vermelha: hostis; amarela: os outros; até 40, os mais perto por cima) e você com a cabeça da sua skin (borda azul) e a seta à frente.
 - **Mapa** (tecla **M**): filtros em cima (vilas, templos, cabana de bruxa, iglu, monumento, mansão, fortaleza do End, cidade ancestral, câmaras do desafio, naufrágio, portal em ruínas, posto de saqueadores, tesouro enterrado, mina abandonada, chunks de slime, ponto de nascimento, fortaleza do Nether, bastião e cidade do End); embaixo a **seed** (campo + Aplicar), ir para X/Z, dimensão (Superfície/Nether/End), **Grade** (chunks; de longe, a cada 512 blocos), **Terreno** e **+ Waypoint**. Arraste para mover, rodinha para o zoom (de 8 pixels por bloco até 64 blocos por pixel), Espaço ou ◎ para voltar até você, setas do teclado também movem. Passando o mouse aparecem as coordenadas e o bioma do ponto, e o nome e as coordenadas de cada estrutura. **Biomas ▾** abre a lista dos biomas da dimensão: clique para destacar (os outros ficam escuros).

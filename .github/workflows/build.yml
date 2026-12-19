@@ -29,7 +29,7 @@ jobs:
               elif [ "$f" != README.md ]; then all=1; fi
             done <<< "$files"
           fi
-          declare -A dep=( [26.3]='>=26.3 <27' [26.2]='~26.2' [26.1.2]='>=26.1 <26.2' )
+          declare -A dep=( [26.4]='~26.4' [26.3]='>=26.3 <27' [26.2]='~26.2' [26.1.2]='>=26.1 <26.2' )
           list=""
           for d in */; do
             d=${d%/}; [ -f "$d/build.gradle" ] || continue
@@ -92,7 +92,8 @@ jobs:
         continue-on-error: true
         run: |
           [ -d ${{ matrix.mod }}/src/gametest ] || { echo "Mod sem prints."; exit 0; }
-          sudo apt-get install -y -qq xvfb >/dev/null 2>&1 || true
+          # mesa-vulkan-drivers: no 26.4 (SDL + Vulkan) o jogo só abre a janela no Xvfb com o Vulkan de software (lavapipe)
+          sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq xvfb mesa-vulkan-drivers >/dev/null 2>&1 || true
           timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew --configure-on-demand ":${{ matrix.mod }}:runClientGameTest" "-Pminecraft_version=${{ matrix.mc }}" "-Pminecraft_dependency=${{ matrix.dep }}" | tail -60
       # Os prints vão para o branch "prints-<mod>" (só o último build), para ver sem baixar artifacts.
       - name: Publicar prints
