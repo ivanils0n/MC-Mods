@@ -11,6 +11,7 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 | Autômato | `automato-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Saco do Ender | `sacoender-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Coletor | `coletor-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Túmulo | `tumulo-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Túmulo | `tumulo-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Mochilas | `mochilas-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API; Polymer e SGUI já vêm dentro) |
 | Lenhador | `lumberjack-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
@@ -179,6 +180,8 @@ Quando um jogador morre, os itens não caem no chão: o corpo dele fica deitado 
 - **Sumir**: o corpo some quando fica vazio ou quando o tempo acaba (padrão: 30 minutos de jogo, contando mesmo com ninguém por perto). O nome em cima do corpo mostra o tempo restante (amarelo nos últimos 5 minutos, vermelho no último). O corpo não apanha, não cai e não é empurrado; com `/kill` nele, os itens caem no chão.
 - **Config** (`config/tumulo.json`, criado no primeiro início): `minutos` (30), `soltar_itens_ao_sumir` (`false`: o corpo some com os itens; `true`: os itens caem no chão quando o tempo acaba) e `somente_dono` (`false`: qualquer um pega; `true`: só o dono e jogadores no criativo).
 - **Por baixo**: o corpo é um mannequin do jogo deitado, com a skin de quem morreu (as texturas do perfil vão junto, então aparece mesmo em servidor offline com mod de skin), alinhado de 90 em 90 graus; a área clicável são três entidades de interação pequenas ao longo do corpo, do tamanho dele. Os itens ficam em `<mundo>/tumulo.json`, fora do save do Minecraft, gravado na hora em que o túmulo aparece e sempre que alguém pega algo. Sem o mod, os corpos ficam parados no mapa (sem itens) e somem sozinhos quando o mod voltar e o túmulo já tiver acabado; os itens dos túmulos ainda abertos continuam no arquivo e voltam com o mod.
+
+Versões: `tumulo-1.1.0/` é a do Minecraft 26.4 (release `tumulo-1.1.0`); `tumulo-1.0.0/` é a do 26.2 (release `tumulo-1.0.0`). As duas têm as mesmas funções e usam o mesmo arquivo `tumulo.json`.
 
 ## ChunkMap
 
