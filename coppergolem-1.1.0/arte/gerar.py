@@ -116,8 +116,8 @@ def model(tilt=True):
     # fica na mão do mesmo jeito: cabo na mão, cabeça à frente, rosto para o jogador.
     disp = {
         "gui": {"rotation": [10, -20, 0], "translation": [0, 0, 0], "scale": [0.6, 0.6, 0.6]},
-        "ground": {"translation": [0, 2, 0], "scale": [0.42, 0.42, 0.42]},
-        "fixed": {"rotation": [0, 180, 0], "scale": [0.42, 0.42, 0.42]},
+        "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+        "fixed": {"rotation": [0, 180, 0], "scale": [0.5, 0.5, 0.5]},
         "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]},
         "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]},
         "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
