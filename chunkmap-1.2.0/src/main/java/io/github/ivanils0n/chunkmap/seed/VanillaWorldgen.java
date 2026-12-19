@@ -9,7 +9,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.RegistryDataLoader;
 import net.minecraft.server.RegistryLayer;
-import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.VanillaPackResources;
 import net.minecraft.server.packs.repository.ServerPacksSource;
@@ -50,7 +49,7 @@ public final class VanillaWorldgen {
 		try {
 			if (resources == null) {
 				VanillaPackResources pack = ServerPacksSource.createVanillaPackSource();
-				resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.<PackResources>of(pack));
+				resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of(pack.fullResources()));
 			}
 			LayeredRegistryAccess<RegistryLayer> layers = RegistryLayer.createRegistryAccess();
 			List<Registry.PendingTags<?>> staticTags = TagLoader.loadTagsForExistingRegistries(resources, layers.getLayer(RegistryLayer.STATIC));
