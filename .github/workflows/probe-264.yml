@@ -1,0 +1,43 @@
+name: probe-264
+on:
+  push:
+    branches: [probe-264]
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - run: chmod +x ./gradlew
+      - run: ./gradlew --configure-on-demand ":chunkmap-1.1.0:genSources" "-Pminecraft_version=26.4" "-Pminecraft_dependency=~26.4" || true
+      - run: ./gradlew --configure-on-demand ":chunkmap-1.1.0:dependencies" --configuration runtimeClasspath "-Pminecraft_version=26.4" "-Pminecraft_dependency=~26.4" > deps.txt 2>&1 || true
+      - name: Dump
+        run: |
+          set +e
+          mkdir -p out/src
+          cp deps.txt out/
+          find ~/.gradle /home/runner/work -name '*.jar' 2>/dev/null | grep -iE 'minecraft|lwjgl|sdl|fabric-api|fabric-.*client' | sort > out/jars.txt
+          src=$(find ~/.gradle /home/runner/work -name '*sources*.jar' 2>/dev/null | while read j; do unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/client/Minecraft.java' && echo "$j"; done | head -1)
+          echo "SRC $src" >> out/jars.txt
+          (cd out/src && unzip -q -o "$src" 'net/minecraft/*' 'com/mojang/*')
+          # Fabric API: assinaturas dos módulos usados
+          F=out/fabric.txt; : > $F
+          for gj in $(find ~/.gradle -name 'fabric-*.jar' | grep -E 'rendering-v1|key-binding|lifecycle-events|networking-api|client-gametest|screen-api|command-api' | grep -v sources | sort -u); do
+            echo "JAR $gj" >> $F
+            for c in $(unzip -l "$gj" | awk '{print $4}' | grep -E 'net/fabricmc/fabric/api/.*\.class$' | grep -v '\$[0-9]'); do
+              cn=$(echo "$c" | sed 's/\.class$//; s#/#.#g'); echo "=== $cn" >> $F; javap -cp "$gj" "$cn" >> $F 2>&1
+            done
+          done
+          du -sh out
+      - name: Publicar dump
+        run: |
+          git config user.name ci; git config user.email ci@example.com
+          git checkout --orphan probe-264-out
+          git rm -rqf --cached . ; git add -f out
+          git commit -qm "dump 26.4"
+          git push -qf origin probe-264-out
