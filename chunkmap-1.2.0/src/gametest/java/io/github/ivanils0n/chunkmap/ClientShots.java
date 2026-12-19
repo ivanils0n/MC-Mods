@@ -345,7 +345,7 @@ public class ClientShots implements FabricClientGameTest {
 					ChunkAccess chunk = level.getChunk(c.x(), c.z(), ChunkStatus.STRUCTURE_STARTS, true);
 					for (Map.Entry<Structure, StructureStart> e : chunk.getAllStarts().entrySet()) {
 						String id = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(e.getKey()).toString();
-						if (e.getValue().isValid() && StructureIcon.forStructure(id) == icon) out.add(c.pack());
+						if (e.getValue() != null && StructureIcon.forStructure(id) == icon) out.add(c.pack());
 					}
 				}
 			}
@@ -383,7 +383,7 @@ public class ClientShots implements FabricClientGameTest {
 		List<String> lines = List.copyOf(report);
 		context.setScreen(() -> new Screen(Component.literal("ChunkMap: teste")) {
 			@Override
-			public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+			public void extractRenderState(GuiGraphicsExtractor g) {
 				g.fill(0, 0, width, height, 0xFF101820);
 				int longest = 1;
 				for (String l : lines) longest = Math.max(longest, font.width(l));
