@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "io.github.ivanils0n.smartchest.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"EntityMixin",
+		"RecipeBookButtonMixin",
+		"ResourcePackResponseMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

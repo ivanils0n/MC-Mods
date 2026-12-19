@@ -5,7 +5,9 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 | Mod | Pasta | Minecraft |
 |-----|-------|-----------|
 | Mob Health Bar | `mobhealthbar-1.2.1/` | 26.2 e 26.3+ (Fabric, só cliente) |
+| Altar de Teleporte | `tpaltar-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Altar de Teleporte | `tpaltar-1.0.0/` | 26.2 e 26.3+ (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Baú Central | `smartchest-1.2.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Baú Central | `smartchest-1.1.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Golem de Cobre Inteligente | `coppergolem-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Golem de Cobre Inteligente | `coppergolem-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |

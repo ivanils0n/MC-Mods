@@ -1,0 +1,36 @@
+{
+ "model": {
+  "type": "minecraft:condition",
+  "property": "minecraft:has_component",
+  "component": "minecraft:custom_data",
+  "on_true": {
+   "type": "minecraft:model",
+   "model": "tpaltar:item/altar_item"
+  },
+  "on_false": {
+   "type": "minecraft:select",
+   "property": "minecraft:custom_model_data",
+   "index": 0,
+   "cases": [
+    {
+     "when": "tpaltar_eye",
+     "model": {
+      "type": "minecraft:model",
+      "model": "tpaltar:item/eye_active"
+     }
+    },
+    {
+     "when": "tpaltar_dest_on",
+     "model": {
+      "type": "minecraft:model",
+      "model": "tpaltar:item/dest_on"
+     }
+    }
+   ],
+   "fallback": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/ender_eye"
+   }
+  }
+ }
+}
