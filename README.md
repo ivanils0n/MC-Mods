@@ -7,6 +7,7 @@ Mods Fabric para Minecraft. Cada pasta `<mod>-<versão>/` é um mod independente
 | Mob Health Bar | `mobhealthbar-1.2.1/` | 26.2 e 26.3+ (Fabric, só cliente) |
 | Altar de Teleporte | `tpaltar-1.0.0/` | 26.2 e 26.3+ (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Baú Central | `smartchest-1.1.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
+| Golem de Cobre Inteligente | `coppergolem-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Golem de Cobre Inteligente | `coppergolem-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Autômato | `automato-1.1.0/` | 26.4 (Fabric, servidor ou singleplayer, requer Fabric API) |
 | Autômato | `automato-1.0.0/` | 26.2 (Fabric, servidor ou singleplayer, requer Fabric API) |
@@ -131,6 +132,8 @@ O golem de cobre do jogo passa a trabalhar sozinho entre baús que você liga co
 - Ligue primeiro o baú de cobre: origem e guardar só até **33 blocos** dele (sem limite de quantidade).
 - **Origem**: de onde ele pega itens. **Guardar**: para onde ele leva. Moldura com um item num baú de guardar: só entra esse item; sem moldura, qualquer item, agrupando por categoria do criativo.
 - Textura por resource pack (enviado a servidores dedicados), mesmo esquema dos outros mods. Dados em `<mundo>/coppergolem.json`.
+
+Versões: `coppergolem-1.1.0/` é a do Minecraft 26.4 (release `coppergolem-1.1.0`); `coppergolem-1.0.0/` é a do 26.2 (release `coppergolem-1.0.0`). Funcionam igual, e os vínculos e golens guardados continuam valendo na outra.
 
 ## Autômato
 

@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "io.github.ivanils0n.coppergolem.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"BrainAccess",
+		"GolemInteractMixin",
+		"ResourcePackResponseMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
