@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "io.github.ivanils0n.automato.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"AttackTickerAccess",
+		"DispenserMixin",
+		"DispenserToolsOnlyMixin",
+		"EntityMixin",
+		"ExperienceOrbAccess",
+		"ResourcePackResponseMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
