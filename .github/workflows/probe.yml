@@ -1,0 +1,15 @@
+name: probe
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: {java-version: '25', distribution: 'microsoft'}
+      - run: chmod +x ./gradlew; ./gradlew --configure-on-demand ":tumulo-1.1.0:compileJava" -Pminecraft_version=26.4 "-Pminecraft_dependency=~26.4" || true
+      - run: |
+          J=$(find ~/.gradle . -name '*.jar' | grep -i minecraft | grep -iv -E 'sources|fabric-api|launch' | xargs ls -S | head -5); echo "$J"
+          CP=$(echo "$J" | tr '\n' ':')
+          for c in net.minecraft.world.inventory.Slot 'net.minecraft.world.inventory.Slot$Section' net.minecraft.world.inventory.Section net.minecraft.world.inventory.AbstractContainerMenu net.minecraft.world.inventory.ChestMenu; do echo "=== $c"; javap -cp "$CP" "$c" 2>&1 | head -80; done
+          unzip -l $(echo "$J" | head -1) | grep -i "inventory/.*Section\|inventory/Slot" | head
