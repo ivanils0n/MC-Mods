@@ -44,6 +44,7 @@
 	"chunkmap.map.no_seed_short": "Sem seed",
 	"chunkmap.map.no_seed": "Digite a seed do servidor embaixo e clique em Aplicar para ver biomas e estruturas",
 	"chunkmap.map.no_seed_sp": "Digite uma seed embaixo e clique em Aplicar (vazio = a seed deste mundo)",
+	"chunkmap.map.no_seed_hide": "Não mostrar novamente",
 	"chunkmap.map.loading": "Carregando a geração do mundo...",
 	"chunkmap.map.unsupported": "Esta dimensão não tem biomas pela seed (ex.: mundo plano)",
 	"chunkmap.map.error": "Não deu para calcular esta seed (veja o log)",

@@ -1,5 +1,6 @@
 package io.github.ivanils0n.chunkmap.gui;
 
+import io.github.ivanils0n.chunkmap.Config;
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.ivanils0n.chunkmap.ChunkMap;
 import io.github.ivanils0n.chunkmap.Keys;
@@ -464,8 +465,10 @@ public final class MapScreen extends Screen {
 		if (s == null) return;
 		// Avisos no meio/topo do mapa
 		WorldSession.SeedStatus status = s.status(dim);
+		hideBox = null;
+		if (status == WorldSession.SeedStatus.NONE && !Config.global.hideNoSeedHint) noSeedHint(g, s, mx, my);
 		Component msg = switch (status) {
-			case NONE -> Component.translatable(s.singleplayer ? "chunkmap.map.no_seed_sp" : "chunkmap.map.no_seed");
+			case NONE -> null;
 			case LOADING -> Component.translatable("chunkmap.map.loading");
 			case UNSUPPORTED -> Component.translatable("chunkmap.map.unsupported");
 			case ERROR -> Component.translatable("chunkmap.map.error");
@@ -511,6 +514,28 @@ public final class MapScreen extends Screen {
 		return f == Math.floor(f) ? Integer.toString((int) f) : String.format(Locale.ROOT, "%.2f", f).replaceAll("0+$", "");
 	}
 
+	/** Retângulo clicável do "Não mostrar novamente" (null quando o aviso não está na tela). */
+	private int[] hideBox;
+
+	/** Aviso de sem seed no canto inferior esquerdo, acima das coordenadas do mouse. */
+	private void noSeedHint(GuiGraphicsExtractor g, WorldSession s, int mx, int my) {
+		Component msg = Component.translatable(s.singleplayer ? "chunkmap.map.no_seed_sp" : "chunkmap.map.no_seed");
+		Component hide = Component.translatable("chunkmap.map.no_seed_hide");
+		List<net.minecraft.util.FormattedCharSequence> lines = font.split(msg, Math.max(60, Math.min(220, view.w - 40)));
+		int w = font.width(hide) + 12;
+		for (var l : lines) w = Math.max(w, font.width(l));
+		int h = lines.size() * 10 + 16;
+		int x = view.x + 10, bottom = view.y + view.h - 22, y = bottom - h;
+		g.fill(x - 4, y - 4, x + w + 4, bottom, 0xE0FFF4D0);
+		g.outline(x - 4, y - 4, w + 8, h + 4, 0xFFD0A040);
+		for (int i = 0; i < lines.size(); i++) g.text(font, lines.get(i), x, y + i * 10, 0xFF5A4010, false);
+		int cy = y + lines.size() * 10 + 3;
+		hideBox = new int[] {x - 2, cy - 2, x + w, cy + 10};
+		boolean over = mx >= hideBox[0] && mx < hideBox[2] && my >= hideBox[1] && my < hideBox[3];
+		g.outline(x, cy, 8, 8, over ? 0xFF5A4010 : 0xFFA08040);
+		g.text(font, hide, x + 12, cy, over ? 0xFF2A1A00 : 0xFF8A6A30, false);
+	}
+
 	private void banner(GuiGraphicsExtractor g, Component msg, int y) {
 		// Quebra em linhas se não couber na largura do mapa.
 		List<net.minecraft.util.FormattedCharSequence> lines = font.split(msg, Math.max(60, view.w - 40));
@@ -529,6 +554,11 @@ public final class MapScreen extends Screen {
 		double mx = e.x(), my = e.y();
 		// A lista de biomas fica por cima dos botões de zoom: ela recebe o clique primeiro.
 		if (overBiomePanel(mx, my)) return clickBiomePanel(mx, my);
+		if (hideBox != null && mx >= hideBox[0] && mx < hideBox[2] && my >= hideBox[1] && my < hideBox[3]) {
+			Config.global.hideNoSeedHint = true;
+			Config.saveGlobal();
+			return true;
+		}
 		if (super.mouseClicked(e, doubleClick)) return true;
 		WorldSession s = session();
 		if (s == null) return false;

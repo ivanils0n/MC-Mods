@@ -44,6 +44,7 @@
 	"chunkmap.map.no_seed_short": "No seed",
 	"chunkmap.map.no_seed": "Type the server seed below and click Apply to see biomes and structures",
 	"chunkmap.map.no_seed_sp": "Type a seed below and click Apply (empty = this world's seed)",
+	"chunkmap.map.no_seed_hide": "Don't show again",
 	"chunkmap.map.loading": "Loading world generation...",
 	"chunkmap.map.unsupported": "This dimension has no seed biomes (e.g. superflat)",
 	"chunkmap.map.error": "Could not compute this seed (see the log)",

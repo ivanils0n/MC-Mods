@@ -38,6 +38,8 @@ public final class Config {
 		public boolean showMobs = true;
 		/** Mostrar também os mobs não hostis (vacas, porcos...). */
 		public boolean showPassive = true;
+		/** "Não mostrar novamente" no aviso de sem seed do mapa. */
+		public boolean hideNoSeedHint = false;
 		/** Itens no chão no mapa (ícone do item). */
 		public boolean showItems = true;
 		public boolean inWorldWaypoints = true;
